@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson Viewer</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <main class="viewer-shell">
+    <div id="emptyState" class="empty-state">
+      <div class="empty-card">
+        <div class="empty-title">Lesson Viewer</div>
+        <p class="empty-copy">`Ctrl+O`로 HTML 교안을 열거나 파일을 이 창에 드롭하세요.</p>
+        <p class="empty-copy">단축키: `Left` `Right` `F` `Esc`</p>
+      </div>
+    </div>
+    <webview id="deckView" class="deck-view" partition="persist:lesson-viewer" allowpopups></webview>
+    <canvas id="annotationCanvas" class="annotation-canvas"></canvas>
+    <div id="pointerHighlight" class="pointer-highlight"></div>
+    <div class="overlay-stack">
+      <div class="overlay-toggles">
+        <button id="moveToggle" class="overlay-toggle move-toggle" aria-label="Move window" title="Move Window">&#10021;</button>
+        <button id="infoToggle" class="overlay-toggle active" aria-label="Toggle info panel" title="Info">i</button>
+        <button id="minimizeToggle" class="overlay-toggle window-toggle" aria-label="Minimize window" title="Minimize">_</button>
+        <button id="closeToggle" class="overlay-toggle window-toggle close-toggle" aria-label="Close window" title="Close">x</button>
+      </div>
+
+      <section id="infoPanel" class="overlay-panel info-panel">
+        <div class="overlay-title">Tools</div>
+        <div class="overlay-line"><span>Open</span><strong>Ctrl+O</strong></div>
+        <div class="overlay-line"><span>Prev / Next</span><strong>Left / Right</strong></div>
+        <div class="overlay-line"><span>Fullscreen</span><strong>F / Esc</strong></div>
+        <div class="overlay-line"><span>Always On Top</span><strong>Ctrl+T</strong></div>
+        <div class="overlay-line"><span>Reload</span><strong>Ctrl+R</strong></div>
+        <div class="overlay-line"><span>Pointer + Pen</span><strong>Ctrl+1</strong></div>
+        <div class="overlay-line"><span>Clear Ink</span><strong>Ctrl+2</strong></div>
+        <div class="overlay-line"><span>Change Color</span><strong>Ctrl+3</strong></div>
+        <div class="overlay-line"><span>Move Window</span><strong>Alt + Drag</strong></div>
+        <div class="overlay-divider"></div>
+        <div class="overlay-title">Session</div>
+        <div class="presenter-meta">
+          <span id="fileLabel" class="file-label">No lesson loaded</span>
+          <span id="slideCounter" class="slide-counter">0 / 0</span>
+        </div>
+        <div class="presenter-actions">
+          <button id="openButton" class="tool-button">Open</button>
+          <button id="prevButton" class="tool-button">Prev</button>
+          <button id="nextButton" class="tool-button">Next</button>
+          <button id="fullscreenButton" class="tool-button">Fullscreen</button>
+          <button id="pinToggle" class="tool-button">Always On Top</button>
+          <button id="reloadButton" class="tool-button">Reload</button>
+          <button id="pointerToolButton" class="tool-button">Pointer</button>
+          <button id="clearInkButton" class="tool-button">Clear Ink</button>
+        </div>
+        <div class="color-block">
+          <div class="color-row">
+            <span class="color-label">Color</span>
+            <div class="color-swatches">
+              <button class="swatch active" data-color="#fb923c" style="--swatch:#fb923c" aria-label="Orange"></button>
+              <button class="swatch" data-color="#38bdf8" style="--swatch:#38bdf8" aria-label="Blue"></button>
+              <button class="swatch" data-color="#22c55e" style="--swatch:#22c55e" aria-label="Green"></button>
+              <button class="swatch" data-color="#f43f5e" style="--swatch:#f43f5e" aria-label="Pink"></button>
+            </div>
+          </div>
+        </div>
+        <div class="overlay-divider"></div>
+        <div class="overlay-title">Guide</div>
+        <div class="guide-copy">`Pointer`를 켜면 마우스 강조와 필기가 함께 켜집니다.</div>
+        <div class="guide-copy">도구가 켜진 상태에서 드래그하면 바로 필기할 수 있습니다.</div>
+        <div class="guide-copy">색상 버튼으로 포인터 강조와 필기 색을 함께 바꿀 수 있습니다.</div>
+        <div class="guide-copy">`Clear Ink` 또는 `Ctrl+2`로 필기를 지웁니다.</div>
+        <div class="guide-copy">`Ctrl+3`을 누르면 색상이 순서대로 변경됩니다.</div>
+        <div class="guide-copy">맨 왼쪽 이동 아이콘을 드래그하거나 `Alt`를 누른 채 드래그하면 창을 이동할 수 있습니다.</div>
+      </section>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
